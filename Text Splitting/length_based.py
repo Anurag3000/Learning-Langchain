@@ -1,0 +1,24 @@
+from langchain_text_splitters import CharacterTextSplitter
+
+text="""
+Here's something that might stop you in your tracks. Black holes have a temperature! Just think about that.. We are not talking about the temperature of the material swirling around them, that’s just superheated gas. The black hole itself, the empty region of distorted spacetime, radiates heat. It was one of Stephen Hawking's most startling insights, and it opened up a deeply strange question.. If black holes have temperature and entropy, do they also behave like ordinary matter? Can they undergo phase transitions, like water turning to steam?
+The answer, it turns out, is yes. And a branch of mathematics you might not expect is now being used to understand why. That branch is topology.
+Topology is the study of shapes and their properties, but not in the way you might picture geometry. Topologists aren't interested in precise measurements, instead they care about properties that survive even if you stretch, bend, or deform an object beyond recognition. A coffee mug and a doughnut are topologically identical because both have exactly one hole. A sphere and a cube are the same. What matters is the deep underlying structure, not the surface details.
+Applied to black holes, the idea is both elegant and powerful. Physicists construct mathematical landscapes from the thermodynamic properties of a black hole: temperature, entropy, pressure. They then look for special points within those landscapes where the mathematics essentially zeros out. These zero points act like defects in the fabric of the thermodynamic description, a bit like the eye of a storm where the usual rules break down. By analysing how the mathematical field wraps and winds around each of these points, researchers can assign each one a topological charge, a number that captures something fundamental about its nature.
+Add up all those charges and you get a single global number, a topological fingerprint that describes the black hole as a whole. And here's where it gets interesting. Different types of black holes turn out to have different topological numbers. The simplest black hole, a Schwarzschild black hole with no charge and no rotation, belongs to a different topological class from a charged Reissner-Nordström black hole. These aren't just mathematical curiosities, the topological class tells you something about the stability of the black hole, which branches of its behaviour are physically real, and how it transitions between states.
+What makes this approach genuinely exciting is its robustness. Local details like the exact charge, mass, or rotation of a black hole can change without altering the global topological number. That universality suggests the topology is capturing something deep and invariant about the nature of black holes, something that persists regardless of the specifics.
+The same mathematical tools have since been applied beyond black holes themselves, to the rings of light that orbit them, to the way they bend passing starlight, to the temperature of their radiation. Each time, topology reveals structure that other methods miss.
+The ultimate prize is quantum gravity, a theory that reconciles general relativity with quantum mechanics, two frameworks that currently refuse to fit together. Black holes sit precisely at the boundary where both theories are needed and neither fully works. If topology can help map that boundary, it may turn out that the shape of the mathematics is the key to unlocking the deepest physics of all.
+There are many remaining mysteries surrounding black holes, one being that they seem to be either ‘stellar mass’ (a few times the mass of the Sun) or ‘supermassive’ (millions, if not billions, of times the mass of the Sun).
+We know that supermassive black holes lurk at the centres of most galaxies, including the Milky Way. Their enormous gravity causes nearby stars and gas to swirl around them, getting closer and closer… this ‘accretion’ of matter onto the black hole powers some of the most energetic objects in the Universe, including quasars and blazars.
+In the past it was believed that supermassive black holes started as stellar mass black holes that accreted matter over time. But space telescopes such as Hubble and ESA’s XMM-Newton have observed supermassive black holes in the early Universe, where they wouldn’t have had time to grow from small stellar mass black holes. The answer is likely to be medium-sized (intermediate-mass) black holes, which grow more quickly to become supermassive black holes. In 2018, XMM-Newton was used to discover the best intermediate-mass black hole candidate observed so far, and finding more intermediate-mass black holes is one of the big goals of ESA’s LISA mission.
+"""
+
+splitter=CharacterTextSplitter(
+    chunk_size=100,
+    chunk_overlap=0,
+    separator=""
+)
+
+result=splitter.split_text(text)
+print(result)
